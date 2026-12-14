@@ -1,0 +1,107 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "Harpia — Local-first control plane for coding agents",
+  description = "Open-source desktop, web, and mobile control surface for running and orchestrating coding agents locally and remotely.",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="/" class="brand">
+          <img src="/logo.svg" alt="Harpia" width="28" height="28" />
+          <span>Harpia</span>
+        </a>
+        <nav class="nav">
+          <a href="https://docs.getharpia.dev">Docs</a>
+          <a href="https://github.com/Harpia-Studio/harpia">GitHub</a>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>© {new Date().getFullYear()} Harpia Studio · Apache-2.0</span>
+        <div class="footer-links">
+          <a href="https://docs.getharpia.dev">Docs</a>
+          <a href="https://github.com/Harpia-Studio/harpia">GitHub</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    backdrop-filter: blur(12px);
+    background: rgba(15, 17, 21, 0.82);
+    border-bottom: 1px solid var(--border);
+  }
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: -0.02em;
+  }
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    color: var(--fg-muted);
+    font-size: 0.925rem;
+  }
+  .nav a:hover {
+    color: var(--fg);
+  }
+  .site-footer {
+    margin-top: 96px;
+    border-top: 1px solid var(--border);
+    padding: 32px 0;
+    color: var(--fg-subtle);
+    font-size: 0.875rem;
+  }
+  .footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .footer-links {
+    display: flex;
+    gap: 20px;
+  }
+  .footer-links a:hover {
+    color: var(--fg);
+  }
+</style>
